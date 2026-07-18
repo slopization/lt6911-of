@@ -750,6 +750,7 @@ static const struct of_device_id lt6911uxe_of_match[] = {
 	{ .compatible = "lontium,lt6911uxe" },
 	{}
 };
+MODULE_DEVICE_TABLE(of, lt6911uxe_of_match);
 
 static struct i2c_driver lt6911uxe_i2c_driver = {
 	.driver = {

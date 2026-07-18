@@ -5,18 +5,22 @@ used by NanoKVM PCIe as a DKMS module.
 
 The module is named `lt6911uxe-nanokvm.ko` and registers the I2C driver as
 `lt6911uxe-nanokvm`, so it does not overwrite the upstream `lt6911uxe.ko`.
-It intentionally does not export an OF or ACPI module alias. This prevents it
-from racing the upstream driver during automatic module loading.
+It exports the standard `lontium,lt6911uxe` OF alias and therefore loads and
+binds automatically for a matching Device Tree node.
 
-Load it explicitly after ensuring that the upstream driver is not bound:
+Do not enable or install another LT6911UXE driver on the same system. In
+particular, the kernel used with this package must have
+`CONFIG_VIDEO_LT6911UXE` disabled. Two drivers matching the same I2C device
+make binding dependent on module registration order.
+
+For manual testing, it can still be loaded explicitly:
 
 ```sh
 modprobe lt6911uxe-nanokvm
 ```
 
-The existing `lontium,lt6911uxe` Device Tree node is supported once the module
-is loaded. Installing the package registers the module with DKMS but does not
-configure it to load automatically.
+The package does not install a `modules-load.d` entry. Normal OF modalias
+handling loads it when the matching I2C device is instantiated.
 
 Build the package with:
 
