@@ -1,0 +1,5 @@
+lt6911uxe-nanokvm-dkms (0.1.0) unstable; urgency=medium
+
+  * Initial DKMS packaging for the NanoKVM LT6911UXE driver.
+
+ -- Packaging Maintainer <maintainer@example.com>  Sat, 18 Jul 2026 19:00:00 +0900
