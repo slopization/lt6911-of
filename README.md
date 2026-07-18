@@ -27,3 +27,9 @@ Build the package with:
 ```sh
 dpkg-buildpackage -us -uc -b
 ```
+
+CI builds the native Debian source and binary packages, validates the DKMS
+payload, and uploads them as workflow artifacts. Pushes to
+`master` also publish through `deb-s3` when the repository has the same
+`DEB_S3_*`, AWS, and signing variables and secrets as the kernel package
+repository.
