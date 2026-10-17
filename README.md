@@ -29,7 +29,10 @@ dpkg-buildpackage -us -uc -b
 ```
 
 CI builds the native source package and validates its binary output in an
-isolated `sbuild` environment. The `master` workflow only uploads build
-artifacts. The `latest-recipe` workflow signs and publishes through `deb-s3`
-when the repository has the same `DEB_S3_*`, AWS, and signing variables and
-secrets as the kernel package repository.
+isolated `sbuild` environment. The `build` workflow runs on pushes to `main`
+and only uploads build artifacts. The `publish` workflow has no push trigger:
+it is started manually from the Actions tab, rebuilds `main`, signs, and
+publishes through `deb-s3`.
+
+Both workflows call the shared `slopization/debian-ci` workflow. The build
+implementation is not stored in this repository.
