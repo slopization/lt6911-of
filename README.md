@@ -16,9 +16,12 @@ Debian packaging and DKMS configuration live separately in
 `debian/` directory. Source fixes belong here as Git commits; Debian-only
 patches belong in the recipe.
 
-The source build workflow pins an exact recipe commit. Pushes to `master` and
-version tags build artifacts only. Publishing is a separate manual workflow
-that selects an existing successful build; it never rebuilds.
+This source repository contains no Debian build or publish workflows. The GitHub
+App bridge observes pushes to `master` and version tags, then dispatches the
+recipe repository’s `build.yml` on `main` with this repository, the exact source
+SHA and optional raw tag. The recipe caller pins an immutable packaging SHA.
+Publishing is manual in the recipe repository and reuses an existing artifact;
+it never rebuilds.
 
 Local split only: no GitHub source repository has been created or pushed, and
 shared CI `v2` must be released before the callers can run remotely. Historical
