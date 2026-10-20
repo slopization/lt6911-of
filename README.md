@@ -23,6 +23,7 @@ SHA and optional raw tag. The recipe caller pins an immutable packaging SHA.
 Publishing is manual in the recipe repository and reuses an existing artifact;
 it never rebuilds.
 
-Local split only: no GitHub source repository has been created or pushed, and
-shared CI `v2` must be released before the callers can run remotely. Historical
-commits retain the old combined layout; the current branch is source-only.
+The existing GitHub repository was renamed to `slopization/lt6911-of`; no code
+was pushed, so the local split is not yet reflected remotely. Shared CI `v2`,
+the new recipe repository, and the App installation must be activated before
+remote builds. Historical commits retain the old combined layout.
