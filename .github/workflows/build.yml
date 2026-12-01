@@ -1,0 +1,31 @@
+name: build
+on:
+  workflow_dispatch:
+    inputs:
+      source-repository:
+        description: Source repository (owner/name)
+        required: true
+        type: string
+      source-sha:
+        description: Full lowercase 40-character source commit SHA
+        required: true
+        type: string
+      source-tag:
+        description: Raw source tag verified by the bridge (empty for snapshots)
+        required: false
+        default: ""
+        type: string
+permissions:
+  contents: read
+jobs:
+  build:
+    if: inputs.source-repository == 'slopization/lt6911-of'
+    uses: slopization/debian-ci/.github/workflows/package.yml@v3
+    with:
+      source-repository: ${{ inputs.source-repository }}
+      source-sha: ${{ inputs.source-sha }}
+      source-tag: ${{ inputs.source-tag }}
+      recipe-repository: ${{ github.repository }}
+      # Immutable packaging commit, deliberately preceding caller-only changes.
+      recipe-sha: e8f32bfb1bd28b9ca6349de01395ded578e89f5e
+      suite: trixie
